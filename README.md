@@ -31,13 +31,7 @@ launch a stdio server.
 
 ## Install
 
-Run it directly from GitHub without cloning:
-
-```bash
-npx -y github:dncore/websearch-fetch-mcp
-```
-
-From source:
+### 1. Run from source (recommended)
 
 ```bash
 git clone https://github.com/dncore/websearch-fetch-mcp.git
@@ -47,8 +41,21 @@ npm run build
 node dist/index.js --help
 ```
 
-The source build writes the executable to `dist/index.js`. To install the CLI
-globally from GitHub, run `npm install -g github:dncore/websearch-fetch-mcp`.
+The build writes the executable to `dist/index.js`. Point your MCP client at that
+absolute path.
+
+### 2. Install globally from GitHub
+
+This requires npm to allow git dependencies. If npm reports `EALLOWGIT`, run
+`npm config set allow-git all` and retry.
+
+```bash
+npm install -g github:dncore/websearch-fetch-mcp
+websearch-fetch-mcp --version
+```
+
+The package has no published npm release, so `npx websearch-fetch-mcp` and
+`npx -y github:dncore/websearch-fetch-mcp` are not supported install paths.
 
 ## Configure
 
@@ -82,8 +89,11 @@ API root, not at an individual endpoint.
 claude mcp add websearch-fetch \
   --env WEB_TOOLS_BASE_URL=https://your-gateway.example.com/v1 \
   --env WEB_TOOLS_API_KEY=YOUR_API_KEY \
-  -- npx -y github:dncore/websearch-fetch-mcp
+  -- node <path-to-repo>/dist/index.js
 ```
+
+If you installed the package globally, replace `node <path-to-repo>/dist/index.js`
+with `websearch-fetch-mcp`.
 
 ### Claude Desktop
 
@@ -95,8 +105,8 @@ Add the server to `claude_desktop_config.json` (on macOS,
 {
   "mcpServers": {
     "websearch-fetch": {
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -117,8 +127,8 @@ projects:
 {
   "mcpServers": {
     "websearch-fetch": {
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -137,8 +147,8 @@ Add the server to `.vscode/mcp.json`:
   "servers": {
     "websearch-fetch": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -157,8 +167,8 @@ launch the server with this shape:
 {
   "mcpServers": {
     "websearch-fetch": {
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"

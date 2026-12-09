@@ -30,13 +30,7 @@
 
 ## 安装
 
-直接从 GitHub 运行，无需克隆：
-
-```bash
-npx -y github:dncore/websearch-fetch-mcp
-```
-
-从源码安装：
+### 1. 从源码运行（推荐）
 
 ```bash
 git clone https://github.com/dncore/websearch-fetch-mcp.git
@@ -46,8 +40,20 @@ npm run build
 node dist/index.js --help
 ```
 
-源码构建会把可执行文件写到 `dist/index.js`。要从 GitHub 全局安装，运行
-`npm install -g github:dncore/websearch-fetch-mcp`。
+构建会把可执行文件写到 `dist/index.js`。把你的 MCP 客户端指向这个绝对路径。
+
+### 2. 从 GitHub 全局安装
+
+这需要 npm 允许 git 依赖。如果 npm 报 `EALLOWGIT`，先运行
+`npm config set allow-git all` 再重试。
+
+```bash
+npm install -g github:dncore/websearch-fetch-mcp
+websearch-fetch-mcp --version
+```
+
+这个包没有发布到 npm，所以 `npx websearch-fetch-mcp` 和
+`npx -y github:dncore/websearch-fetch-mcp` 都不是受支持的安装方式。
 
 ## 配置
 
@@ -79,8 +85,10 @@ URL 应指向带版本号的 API 根路径，而不是某个具体接口。
 claude mcp add websearch-fetch \
   --env WEB_TOOLS_BASE_URL=https://your-gateway.example.com/v1 \
   --env WEB_TOOLS_API_KEY=YOUR_API_KEY \
-  -- npx -y github:dncore/websearch-fetch-mcp
+  -- node <path-to-repo>/dist/index.js
 ```
+
+如果已全局安装，把 `node <path-to-repo>/dist/index.js` 换成 `websearch-fetch-mcp`。
 
 ### Claude Desktop
 
@@ -92,8 +100,8 @@ claude mcp add websearch-fetch \
 {
   "mcpServers": {
     "websearch-fetch": {
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -113,8 +121,8 @@ claude mcp add websearch-fetch \
 {
   "mcpServers": {
     "websearch-fetch": {
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -133,8 +141,8 @@ claude mcp add websearch-fetch \
   "servers": {
     "websearch-fetch": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -152,8 +160,8 @@ claude mcp add websearch-fetch \
 {
   "mcpServers": {
     "websearch-fetch": {
-      "command": "npx",
-      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
+      "command": "node",
+      "args": ["<path-to-repo>/dist/index.js"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
