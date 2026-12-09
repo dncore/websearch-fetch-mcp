@@ -31,25 +31,24 @@ launch a stdio server.
 
 ## Install
 
-From npm:
+Run it directly from GitHub without cloning:
 
 ```bash
-npm install -g websearch-fetch-mcp
-```
-
-Or run it without a global install:
-
-```bash
-npx -y websearch-fetch-mcp
+npx -y github:dncore/websearch-fetch-mcp
 ```
 
 From source:
 
 ```bash
+git clone https://github.com/dncore/websearch-fetch-mcp.git
+cd websearch-fetch-mcp
 npm install
 npm run build
 node dist/index.js --help
 ```
+
+The source build writes the executable to `dist/index.js`. To install the CLI
+globally from GitHub, run `npm install -g github:dncore/websearch-fetch-mcp`.
 
 ## Configure
 
@@ -83,7 +82,7 @@ API root, not at an individual endpoint.
 claude mcp add websearch-fetch \
   --env WEB_TOOLS_BASE_URL=https://your-gateway.example.com/v1 \
   --env WEB_TOOLS_API_KEY=YOUR_API_KEY \
-  -- npx -y websearch-fetch-mcp
+  -- npx -y github:dncore/websearch-fetch-mcp
 ```
 
 ### Claude Desktop
@@ -97,7 +96,7 @@ Add the server to `claude_desktop_config.json` (on macOS,
   "mcpServers": {
     "websearch-fetch": {
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -119,7 +118,7 @@ projects:
   "mcpServers": {
     "websearch-fetch": {
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -139,7 +138,7 @@ Add the server to `.vscode/mcp.json`:
     "websearch-fetch": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -159,7 +158,7 @@ launch the server with this shape:
   "mcpServers": {
     "websearch-fetch": {
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -169,8 +168,8 @@ launch the server with this shape:
 }
 ```
 
-If you installed the package globally, use `"command": "websearch-fetch-mcp"`
-without arguments instead of `npx`.
+If you installed globally from source or from GitHub, replace the command with
+`"command": "websearch-fetch-mcp"` and drop the `args`.
 
 ## Tools
 
@@ -192,14 +191,14 @@ Parameters:
 | `query` | string | yes | - | Search text, 1-128 characters, must not be blank. |
 | `count` | integer | no | `WEB_TOOLS_DEFAULT_COUNT` (10) | Maximum number of results, 1-50. |
 | `needContent` | boolean | no | `false` | Request full page content for every result. Significantly increases response size. |
-| `minScore` | number | no | none | Client-side filter applied to `rerankScore`. Range 0-3. Results without a score are dropped when this is set. |
+| `minScore` | number | no | none | Client-side filter applied to `rerankScore`. Range 0-3. Results without a score are dropped when this is set. When the filter removes every result, the text output says so instead of reporting that nothing was found. |
 | `oriQuestion` | string | no | none | Original user question, 1-128 characters, forwarded as `ori_question`. |
 
 Search syntax supported by the backend:
 
 - `"exact phrase"` matches an exact phrase.
-- `site:api.deepseek.com` limits results to one site.
-- `-site:api.deepseek.com` excludes a site.
+- `site:example.com` limits results to one site.
+- `-site:example.com` excludes a site.
 - `-term` excludes pages containing the term.
 - `lang:en` biases results toward a language.
 - `after:2024-01-01` and `before:2024-12-31` limit results by date.
@@ -210,7 +209,7 @@ Example call:
 {
   "name": "web_search",
   "arguments": {
-    "query": "\"model context protocol\" site:api.deepseek.com after:2024-01-01",
+    "query": "\"model context protocol\" site:example.com after:2024-01-01",
     "count": 5,
     "minScore": 1.5
   }

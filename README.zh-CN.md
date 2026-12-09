@@ -30,25 +30,24 @@
 
 ## 安装
 
-从 npm 安装：
+直接从 GitHub 运行，无需克隆：
 
 ```bash
-npm install -g websearch-fetch-mcp
-```
-
-或者不全局安装，直接运行：
-
-```bash
-npx -y websearch-fetch-mcp
+npx -y github:dncore/websearch-fetch-mcp
 ```
 
 从源码安装：
 
 ```bash
+git clone https://github.com/dncore/websearch-fetch-mcp.git
+cd websearch-fetch-mcp
 npm install
 npm run build
 node dist/index.js --help
 ```
+
+源码构建会把可执行文件写到 `dist/index.js`。要从 GitHub 全局安装，运行
+`npm install -g github:dncore/websearch-fetch-mcp`。
 
 ## 配置
 
@@ -80,7 +79,7 @@ URL 应指向带版本号的 API 根路径，而不是某个具体接口。
 claude mcp add websearch-fetch \
   --env WEB_TOOLS_BASE_URL=https://your-gateway.example.com/v1 \
   --env WEB_TOOLS_API_KEY=YOUR_API_KEY \
-  -- npx -y websearch-fetch-mcp
+  -- npx -y github:dncore/websearch-fetch-mcp
 ```
 
 ### Claude Desktop
@@ -94,7 +93,7 @@ claude mcp add websearch-fetch \
   "mcpServers": {
     "websearch-fetch": {
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -115,7 +114,7 @@ claude mcp add websearch-fetch \
   "mcpServers": {
     "websearch-fetch": {
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -135,7 +134,7 @@ claude mcp add websearch-fetch \
     "websearch-fetch": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -154,7 +153,7 @@ claude mcp add websearch-fetch \
   "mcpServers": {
     "websearch-fetch": {
       "command": "npx",
-      "args": ["-y", "websearch-fetch-mcp"],
+      "args": ["-y", "github:dncore/websearch-fetch-mcp"],
       "env": {
         "WEB_TOOLS_BASE_URL": "https://your-gateway.example.com/v1",
         "WEB_TOOLS_API_KEY": "YOUR_API_KEY"
@@ -164,7 +163,7 @@ claude mcp add websearch-fetch \
 }
 ```
 
-如果已经全局安装，把 `"command": "npx"` 换成 `"command": "websearch-fetch-mcp"`
+若已从源码或 GitHub 全局安装，把 command 换成 `"command": "websearch-fetch-mcp"`，
 并去掉 `args`。
 
 ## 工具
@@ -186,14 +185,14 @@ claude mcp add websearch-fetch \
 | `query` | string | 是 | - | 搜索词，1-128 个字符，不能全为空白。 |
 | `count` | integer | 否 | `WEB_TOOLS_DEFAULT_COUNT`（10） | 最大结果数，1-50。 |
 | `needContent` | boolean | 否 | `false` | 为每条结果请求完整正文。会显著增大响应体积。 |
-| `minScore` | number | 否 | 无 | 客户端按 `rerankScore` 过滤，范围 0-3。设置后没有分数的结果会被丢弃。 |
+| `minScore` | number | 否 | 无 | 客户端按 `rerankScore` 过滤，范围 0-3。设置后没有分数的结果会被丢弃。过滤后为空时会返回说明这一点的文本提示。 |
 | `oriQuestion` | string | 否 | 无 | 原始用户问题，1-128 个字符，透传为 `ori_question`。 |
 
 后端支持的搜索语法：
 
 - `"exact phrase"` 精确匹配短语。
-- `site:api.deepseek.com` 只搜索指定站点。
-- `-site:api.deepseek.com` 排除指定站点。
+- `site:example.com` 只搜索指定站点。
+- `-site:example.com` 排除指定站点。
 - `-term` 排除包含该词的页面。
 - `lang:en` 让结果偏向某种语言。
 - `after:2024-01-01` 与 `before:2024-12-31` 按日期限制结果。
@@ -204,7 +203,7 @@ claude mcp add websearch-fetch \
 {
   "name": "web_search",
   "arguments": {
-    "query": "\"model context protocol\" site:api.deepseek.com after:2024-01-01",
+    "query": "\"model context protocol\" site:example.com after:2024-01-01",
     "count": 5,
     "minScore": 1.5
   }

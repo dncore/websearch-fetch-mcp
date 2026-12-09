@@ -99,8 +99,8 @@ Use this tool to discover pages, verify current facts, compare sources, or find 
 
 Supported query syntax (passed through to the search backend):
 - "exact phrase" matches an exact phrase
-- site:api.deepseek.com limits results to one site
-- -site:api.deepseek.com excludes a site
+- site:example.com limits results to one site
+- -site:example.com excludes a site
 - -term excludes pages containing the term
 - lang:en biases results toward a language
 - after:2024-01-01 and before:2024-12-31 limit results by date
@@ -170,7 +170,10 @@ Returns structured results plus a compact numbered list. Each result includes ti
 
         return {
           content: [
-            { type: 'text', text: renderSearchResults(args.query, filtered, needContent) },
+            {
+              type: 'text',
+              text: renderSearchResults(args.query, filtered, needContent, minScore),
+            },
           ],
           structuredContent: { query: args.query, count: filtered.length, results: filtered },
         };

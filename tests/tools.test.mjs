@@ -194,6 +194,37 @@ test('web_search applies minScore to rerankScore', async (t) => {
   assert.doesNotMatch(text, /Low Score/);
 });
 
+test('web_search reports an empty result set caused by minScore', async (t) => {
+  const mock = await startMock((req, res) =>
+    json(res, 200, {
+      results: [
+        { ...SAMPLE_RESULTS[0], title: 'Low Score', rerank_score: 0.5 },
+        { ...SAMPLE_RESULTS[0], title: 'Mid Score', rerank_score: 1.1 },
+        { ...SAMPLE_RESULTS[0], title: 'High Score', rerank_score: 1.9 },
+      ],
+    }),
+  );
+  const server = await connectServer({ baseUrl: mock.baseUrl });
+  t.after(async () => {
+    await server.close();
+    await mock.close();
+  });
+
+  const result = await server.client.callTool({
+    name: 'web_search',
+    arguments: { query: 'score filter test', minScore: 2 },
+  });
+
+  assert.notEqual(result.isError, true);
+  assert.equal(mock.requests.length, 1);
+  assert.equal(result.structuredContent.count, 0);
+  assert.deepEqual(result.structuredContent.results, []);
+
+  const text = resultText(result);
+  assert.match(text, /scored at or above/);
+  assert.match(text, /score filter test/);
+});
+
 test('web_search rejects count above 50 without calling upstream', async (t) => {
   const mock = await startMock((req, res) => json(res, 200, { results: [] }));
   const server = await connectServer({ baseUrl: mock.baseUrl });

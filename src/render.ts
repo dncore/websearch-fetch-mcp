@@ -17,9 +17,12 @@ export function renderSearchResults(
   query: string,
   results: SearchResult[],
   needContent: boolean,
+  minScore?: number,
 ): string {
   if (results.length === 0) {
-    return `No results found for "${query}".`;
+    return minScore === undefined
+      ? `No results found for "${query}".`
+      : `No results scored at or above ${minScore} for "${query}".`;
   }
 
   const lines: string[] = [];
