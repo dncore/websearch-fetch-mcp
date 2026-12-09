@@ -1,0 +1,41 @@
+{
+  "name": "websearch-fetch-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that exposes web search and web page fetch tools backed by a compatible web tools gateway.",
+  "type": "module",
+  "bin": {
+    "websearch-fetch-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "mcpName": "io.github.dncore/websearch-fetch-mcp",
+  "repository": "github:dncore/websearch-fetch-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "web-search",
+    "web-fetch",
+    "search"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0"
+  }
+}
